@@ -1,0 +1,17 @@
+# Assets Folder
+
+Place your resume and other downloadable files here.
+
+- **resume.pdf** - Your resume file (rename to this or update the link in js/script.js)
+
+## How to Add Your Resume
+
+1. Save your resume as `resume.pdf` in this folder
+2. Or update this line in `js/script.js` (around line 405):
+   ```javascript
+   const resumeUrl = './assets/your-resume-name.pdf';
+   ```
+
+3. The download button will then provide your resume to visitors
+
+Make sure the file path is correct for the download to work.

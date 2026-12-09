@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en" data-theme="crimson-gold">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Vijay Singh — Full Stack Developer crafting high-performance digital experiences with Python, FastAPI, React, and MongoDB."
+    />
+    <title>Vijay Singh — Full Stack Developer Portfolio</title>
+
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- ============================================
+         INTRO PRELOADER
+         ============================================ -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-ring"></div>
+        <span class="preloader-logo">VS</span>
+      </div>
+    </div>
+
+    <!-- ============================================
+         AMBIENT BACKGROUND & CURSOR SPOTLIGHT
+         ============================================ -->
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div class="aurora-bg" aria-hidden="true">
+      <div class="aurora-orb orb-1"></div>
+      <div class="aurora-orb orb-2"></div>
+      <div class="aurora-orb orb-3"></div>
+    </div>
+    <canvas id="constellationCanvas" aria-hidden="true"></canvas>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ============================================
+         NAVIGATION BAR + 3-COLOR THEME SWITCHER
+         ============================================ -->
+    <header class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#home" class="nav-logo" aria-label="Vijay Singh Home">
+          <span class="logo-mark">
+            <span class="logo-text">VS</span>
+          </span>
+          <span class="logo-brand">Vijay<span class="accent-dot">.</span>dev</span>
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#journey" class="nav-link">Journey</a></li>
+            <li><a href="#learning" class="nav-link">Learning</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <!-- 3-Color Theme Switcher -->
+          <div class="theme-switcher" role="group" aria-label="Select 3-color theme">
+            <button
+              type="button"
+              class="theme-btn active"
+              data-theme-choice="crimson-gold"
+              title="Crimson & Gold (Dark + Red + Gold)"
+              aria-label="Crimson and Gold theme"
+            >
+              <span class="swatch swatch-crimson"></span>
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
+              data-theme-choice="cyber-aurora"
+              title="Cyber Aurora (Dark + Cyan + Violet)"
+              aria-label="Cyber Aurora theme"
+            >
+              <span class="swatch swatch-cyber"></span>
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
+              data-theme-choice="emerald-pulse"
+              title="Emerald Pulse (Dark + Emerald + Sky)"
+              aria-label="Emerald Pulse theme"
+            >
+              <span class="swatch swatch-emerald"></span>
+            </button>
+          </div>
+
+          <a href="#contact" class="btn btn-nav">Let's Talk</a>
+
+          <button
+            type="button"
+            class="hamburger"
+            id="hamburger"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================================
+           HERO SECTION
+           ============================================ -->
+      <section id="home" class="hero">
+        <div class="container hero-grid">
+          <!-- Left Column: Intro & CTAs -->
+          <div class="hero-text">
+            <div class="status-pill reveal-hero">
+              <span class="status-dot"></span>
+              <span>Open to Full Stack Opportunities</span>
+            </div>
+
+            <p class="greeting reveal-hero">Hello, I'm</p>
+            <h1 class="hero-name reveal-hero">
+              <span class="text-gradient">VIJAY SINGH</span>
+            </h1>
+
+            <div class="typing-container reveal-hero">
+              <span class="prompt-symbol">&gt;_</span>
+              <h2 class="hero-title">
+                <span class="typing-text" id="typingText">Full Stack Developer</span>
+                <span class="cursor" aria-hidden="true"></span>
+              </h2>
+            </div>
+
+            <p class="hero-tagline reveal-hero">
+              Crafting Digital Experiences with Clean Code — blending intuitive
+              <span class="highlight-secondary">React</span> interfaces with high-speed
+              <span class="highlight-primary">FastAPI</span> backends.
+            </p>
+
+            <div class="hero-buttons reveal-hero">
+              <a href="#contact" class="btn btn-primary btn-magnetic">
+                <span>Hire Me</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="#" class="btn btn-secondary btn-magnetic" id="resumeBtn">
+                <i class="fas fa-download"></i>
+                <span>Download Resume</span>
+              </a>
+            </div>
+
+            <div class="hero-meta reveal-hero">
+              <div class="social-icons">
+                <a
+                  href="https://github.com/itsmevj9-glitch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-icon"
+                  title="GitHub"
+                  aria-label="GitHub"
+                >
+                  <i class="fab fa-github"></i>
+                </a>
+                <a
+                  href="https://linkedin.com/in/vijay-singh-b331b13b1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-icon"
+                  title="LinkedIn"
+                  aria-label="LinkedIn"
+                >
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a
+                  href="mailto:vijaymunderi010@gmail.com"
+                  class="social-icon"
+                  title="Email"
+                  aria-label="Email"
+                >
+                  <i class="fas fa-envelope"></i>
+                </a>
+                <a
+                  href="tel:+919567561867"
+                  class="social-icon"
+                  title="Phone"
+                  aria-label="Phone"
+                >
+                  <i class="fas fa-phone"></i>
+                </a>
+              </div>
+
+              <div class="location-chip">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Karauli,Rajasthan, India</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Interactive Holo-Card -->
+          <div class="hero-visual reveal-hero">
+            <div class="holo-card glass-card tilt-card" data-tilt>
+              <div class="holo-glow"></div>
+
+              <!-- Floating Orbital Badges -->
+              <div class="float-badge badge-top-left">
+                <i class="fab fa-react"></i>
+                <span>React</span>
+              </div>
+              <div class="float-badge badge-top-right">
+                <i class="fab fa-python"></i>
+                <span>Python</span>
+              </div>
+              <div class="float-badge badge-bottom-left">
+                <i class="fas fa-bolt"></i>
+                <span>FastAPI</span>
+              </div>
+              <div class="float-badge badge-bottom-right">
+                <i class="fas fa-database"></i>
+                <span>MongoDB</span>
+              </div>
+
+              <!-- Profile Frame with Graceful Monogram Fallback -->
+              <div class="profile-frame">
+                <div class="orbital-ring ring-outer"></div>
+                <div class="orbital-ring ring-inner"></div>
+                <div class="profile-avatar-wrap">
+                  <div class="avatar-fallback" aria-hidden="true">
+                    <span>VS</span>
+                  </div>
+                  <img
+                    src="C:\Users\LENOVO\Downloads\profile1.jpeg"
+                    alt="Vijay Singh"
+                    class="profile-image"
+                    onerror="this.style.display='none'"
+                  />
+                </div>
+              </div>
+
+              <!-- Mini Terminal Snippet -->
+              <div class="mini-terminal">
+                <div class="terminal-dots">
+                  <span></span><span></span><span></span>
+                  <small>developer.json</small>
+                </div>
+                <pre><code><span class="code-key">"role"</span>: <span class="code-val">"Full Stack Developer"</span>,
+<span class="code-key">"degree"</span>: <span class="code-val">"MCA (2024–2026)"</span>,
+<span class="code-key">"focus"</span>: <span class="code-accent">["React", "FastAPI", "AI"]</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Cue -->
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+          <span class="mouse-icon"><span class="mouse-wheel"></span></span>
+          <span>Scroll</span>
+        </a>
+      </section>
+
+      <!-- ============================================
+           TECH MARQUEE STRIP
+           ============================================ -->
+      <div class="tech-marquee" aria-label="Core Technologies">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span><i class="fab fa-python"></i> Python</span>
+            <span><i class="fab fa-js"></i> JavaScript</span>
+            <span><i class="fab fa-react"></i> React</span>
+            <span><i class="fas fa-bolt"></i> FastAPI</span>
+            <span><i class="fas fa-wind"></i> Tailwind CSS</span>
+            <span><i class="fas fa-leaf"></i> MongoDB</span>
+            <span><i class="fas fa-database"></i> MySQL &amp; SQL</span>
+            <span><i class="fab fa-html5"></i> HTML5 &amp; CSS3</span>
+            <span><i class="fab fa-git-alt"></i> Git &amp; GitHub</span>
+            <span><i class="fas fa-plug"></i> REST APIs</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span><i class="fab fa-python"></i> Python</span>
+            <span><i class="fab fa-js"></i> JavaScript</span>
+            <span><i class="fab fa-react"></i> React</span>
+            <span><i class="fas fa-bolt"></i> FastAPI</span>
+            <span><i class="fas fa-wind"></i> Tailwind CSS</span>
+            <span><i class="fas fa-leaf"></i> MongoDB</span>
+            <span><i class="fas fa-database"></i> MySQL &amp; SQL</span>
+            <span><i class="fab fa-html5"></i> HTML5 &amp; CSS3</span>
+            <span><i class="fab fa-git-alt"></i> Git &amp; GitHub</span>
+            <span><i class="fas fa-plug"></i> REST APIs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           ABOUT SECTION (BENTO GRID)
+           ============================================ -->
+      <section id="about" class="about">
+        <div class="container">
+          <div class="section-header scroll-reveal">
+            <span class="section-kicker">01 // WHO I AM</span>
+            <h2 class="section-title">About <span class="text-gradient">Me</span></h2>
+            <p class="section-subtitle">
+              Passionate about turning complex problems into clean, scalable web products.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Bio Card -->
+            <article class="bento-card bento-bio glass-card spotlight-card scroll-reveal">
+              <div class="card-tag">
+                <i class="fas fa-terminal"></i>
+                <span>Developer Profile</span>
+              </div>
+              <h3>Building modern, responsive &amp; intelligent web applications.</h3>
+              <p>
+                I am an aspiring Full Stack Developer with a strong passion for
+                building modern, responsive, and user-friendly web applications. I
+                enjoy learning new technologies, solving real-world problems, and
+                continuously improving my development skills. Currently pursuing my
+                <strong>MCA</strong> and enhancing my expertise through an intensive
+                Full Stack Development program, I am committed to writing clean,
+                efficient code and creating innovative digital solutions.
+              </p>
+              <p class="bio-goal">
+                My goal is to grow as a professional developer while delivering
+                impactful and scalable web applications.
+              </p>
+            </article>
+
+            <!-- Stat Cards -->
+            <div class="bento-stats">
+              <div class="stat-card glass-card spotlight-card scroll-reveal">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-number">
+                  <span class="counter" data-target="6">0</span><span class="stat-suffix">+</span>
+                </div>
+                <p class="stat-label">Months Intensive Learning</p>
+              </div>
+
+              <div class="stat-card glass-card spotlight-card scroll-reveal">
+                <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                <div class="stat-number">
+                  <span class="counter" data-target="1">0</span>
+                </div>
+                <p class="stat-label">Featured AI Project</p>
+              </div>
+
+              <div class="stat-card glass-card spotlight-card scroll-reveal">
+                <div class="stat-icon"><i class="fas fa-microchip"></i></div>
+                <div class="stat-number">
+                  <span class="counter" data-target="7">0</span><span class="stat-suffix">+</span>
+                </div>
+                <p class="stat-label">Core Technologies</p>
+              </div>
+
+              <div class="stat-card glass-card spotlight-card scroll-reveal">
+                <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                <div class="stat-number">
+                  <span class="counter" data-target="100">0</span><span class="stat-suffix">%</span>
+                </div>
+                <p class="stat-label">Commitment &amp; Drive</p>
+              </div>
+            </div>
+
+            <!-- Personal Info Cards -->
+            <div class="bento-info-row">
+              <div class="info-card glass-card spotlight-card scroll-reveal">
+                <div class="info-icon"><i class="fas fa-birthday-cake"></i></div>
+                <div>
+                  <span class="info-kicker">Age</span>
+                  <h4>23 Years</h4>
+                </div>
+              </div>
+
+              <div class="info-card glass-card spotlight-card scroll-reveal">
+                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                  <span class="info-kicker">Location</span>
+                  <h4>Kannur, Kerala, India</h4>
+                </div>
+              </div>
+
+              <div class="info-card glass-card spotlight-card scroll-reveal">
+                <div class="info-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div>
+                  <span class="info-kicker">Qualification</span>
+                  <h4>Master of Computer Applications (MCA)</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           SKILLS SECTION (INTERACTIVE FILTERABLE MATRIX)
+           ============================================ -->
+      <section id="skills" class="skills">
+        <div class="container">
+          <div class="section-header scroll-reveal">
+            <span class="section-kicker">02 // TECH ARSENAL</span>
+            <h2 class="section-title">Skills &amp; <span class="text-gradient">Expertise</span></h2>
+            <p class="section-subtitle">
+              Full stack capabilities spanning responsive UI craft, fast Python APIs, and databases.
+            </p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="skill-filters scroll-reveal" role="tablist" aria-label="Filter skills by category">
+            <button type="button" class="filter-pill active" data-filter="all">All Stack</button>
+            <button type="button" class="filter-pill" data-filter="languages">Languages</button>
+            <button type="button" class="filter-pill" data-filter="frontend">Frontend</button>
+            <button type="button" class="filter-pill" data-filter="backend">Backend</button>
+            <button type="button" class="filter-pill" data-filter="database">Database</button>
+            <button type="button" class="filter-pill" data-filter="tools">Tools</button>
+          </div>
+
+          <div class="skills-grid">
+            <!-- Programming Languages -->
+            <div class="skill-category glass-card spotlight-card scroll-reveal" data-category="languages">
+              <div class="category-header">
+                <div class="category-icon"><i class="fas fa-code"></i></div>
+                <div>
+                  <h3>Programming Languages</h3>
+                  <span>Core logic &amp; querying</span>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">Python</span>
+                    <span class="skill-percent">85%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="85%"></div>
+                  </div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">JavaScript</span>
+                    <span class="skill-percent">80%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="80%"></div>
+                  </div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">SQL</span>
+                    <span class="skill-percent">75%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="75%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Frontend -->
+            <div class="skill-category glass-card spotlight-card scroll-reveal" data-category="frontend">
+              <div class="category-header">
+                <div class="category-icon"><i class="fas fa-paint-brush"></i></div>
+                <div>
+                  <h3>Frontend</h3>
+                  <span>Interactive UI engineering</span>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">HTML5</span>
+                    <span class="skill-percent">90%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="90%"></div>
+                  </div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">CSS3</span>
+                    <span class="skill-percent">88%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="88%"></div>
+                  </div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">React</span>
+                    <span class="skill-percent">82%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="82%"></div>
+                  </div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">Tailwind CSS</span>
+                    <span class="skill-percent">85%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="85%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Backend -->
+            <div class="skill-category glass-card spotlight-card scroll-reveal" data-category="backend">
+              <div class="category-header">
+                <div class="category-icon"><i class="fas fa-server"></i></div>
+                <div>
+                  <h3>Backend</h3>
+                  <span>High-speed API architecture</span>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">FastAPI</span>
+                    <span class="skill-percent">82%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="82%"></div>
+                  </div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">REST API</span>
+                    <span class="skill-percent">80%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="80%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Database -->
+            <div class="skill-category glass-card spotlight-card scroll-reveal" data-category="database">
+              <div class="category-header">
+                <div class="category-icon"><i class="fas fa-database"></i></div>
+                <div>
+                  <h3>Database</h3>
+                  <span>Relational &amp; NoSQL storage</span>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">MongoDB</span>
+                    <span class="skill-percent">78%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="78%"></div>
+                  </div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">MySQL</span>
+                    <span class="skill-percent">80%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="80%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tools -->
+            <div class="skill-category glass-card spotlight-card scroll-reveal" data-category="tools">
+              <div class="category-header">
+                <div class="category-icon"><i class="fas fa-tools"></i></div>
+                <div>
+                  <h3>Tools &amp; Platforms</h3>
+                  <span>Workflow &amp; developer tooling</span>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">Git &amp; GitHub</span>
+                    <span class="skill-percent">85%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="85%"></div>
+                  </div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">VS Code</span>
+                    <span class="skill-percent">90%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="90%"></div>
+                  </div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-meta">
+                    <span class="skill-name">MongoDB Compass</span>
+                    <span class="skill-percent">80%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-progress" data-width="80%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           FEATURED PROJECT SECTION
+           ============================================ -->
+      <section id="projects" class="featured-project">
+        <div class="container">
+          <div class="section-header scroll-reveal">
+            <span class="section-kicker">03 // SELECTED WORK</span>
+            <h2 class="section-title">Featured <span class="text-gradient">Project</span></h2>
+            <p class="section-subtitle">
+              Real-world AI-powered full stack engineering built from concept to interface.
+            </p>
+          </div>
+
+          <article class="project-card glass-card spotlight-card tilt-card scroll-reveal" data-tilt>
+            <!-- Project Visual with Built-In Interactive UI Mockup Fallback -->
+            <div class="project-image">
+              <div class="project-mockup" aria-hidden="true">
+                <div class="mockup-topbar">
+                  <span></span><span></span><span></span>
+                  <div class="mockup-url">vocal-finance.ai/dashboard</div>
+                </div>
+                <div class="mockup-body">
+                  <div class="mockup-badge">
+                    <i class="fas fa-microphone-lines"></i> Voice AI Active
+                  </div>
+                  <div class="voice-waves">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="mockup-metrics">
+                    <div class="metric-box">
+                      <small>Monthly Budget</small>
+                      <strong>&#8377;42,500</strong>
+                    </div>
+                    <div class="metric-box accent">
+                      <small>AI Savings</small>
+                      <strong>+18.4%</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <img
+                src="images/projects/project1.jpg"
+                alt="Vocal Finance AI"
+                onerror="this.style.display='none'"
+              />
+            </div>
+
+            <div class="project-content">
+              <div class="project-label">
+                <i class="fas fa-star"></i>
+                <span>AI &amp; FinTech Web App</span>
+              </div>
+
+              <h3 class="project-name">Vocal Finance AI</h3>
+
+              <p class="project-description">
+                Vocal Finance AI is an AI-powered personal finance management web
+                application that helps users track expenses, monitor income, and
+                gain financial insights through voice interactions. The platform
+                combines intuitive dashboards with intelligent automation to
+                simplify budgeting, expense analysis, and financial
+                decision-making across all devices.
+              </p>
+
+              <div class="tech-stack">
+                <div class="tech-category">
+                  <h5>Frontend</h5>
+                  <div class="tech-badges">
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS3</span>
+                    <span class="tech-badge">Tailwind CSS</span>
+                  </div>
+                </div>
+
+                <div class="tech-category">
+                  <h5>Backend</h5>
+                  <div class="tech-badges">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">FastAPI</span>
+                  </div>
+                </div>
+
+                <div class="tech-category">
+                  <h5>Database</h5>
+                  <div class="tech-badges">
+                    <span class="tech-badge">MongoDB</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-buttons">
+                <a
+                  href="https://github.com/itsmevj9-glitch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-magnetic"
+                >
+                  <i class="fab fa-github"></i>
+                  <span>View on GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-magnetic"
+                  id="projectPreviewBtn"
+                >
+                  <i class="fas fa-eye"></i>
+                  <span>Architecture Preview</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================
+           JOURNEY: EDUCATION & EXPERIENCE
+           ============================================ -->
+      <section id="journey" class="journey">
+        <div class="container">
+          <div class="section-header scroll-reveal">
+            <span class="section-kicker">04 // BACKGROUND</span>
+            <h2 class="section-title">Education &amp; <span class="text-gradient">Experience</span></h2>
+            <p class="section-subtitle">
+              Academic foundations paired with hands-on full stack industry training.
+            </p>
+          </div>
+
+          <div class="journey-grid">
+            <!-- Education Timeline -->
+            <div class="journey-col">
+              <h3 class="col-heading scroll-reveal">
+                <i class="fas fa-graduation-cap"></i> Education Timeline
+              </h3>
+
+              <div class="timeline" id="educationTimeline">
+                <div class="timeline-progress" id="timelineProgress"></div>
+
+                <div class="timeline-item scroll-reveal">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content glass-card spotlight-card">
+                    <span class="timeline-badge">2024 – 2026</span>
+                    <h4>Master of Computer Applications (MCA)</h4>
+                    <p class="timeline-institution">
+                      Dr. Janaki Ammal Campus, Kannur University
+                    </p>
+                    <p class="timeline-detail">CGPA: 8.2</p>
+                  </div>
+                </div>
+
+                <div class="timeline-item scroll-reveal">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content glass-card spotlight-card">
+                    <span class="timeline-badge">2021 – 2024</span>
+                    <h4>Bachelor of Computer Applications (BCA)</h4>
+                    <p class="timeline-institution">
+                      SIBGA Institute of Advanced Studies, Kannur University
+                    </p>
+                    <p class="timeline-detail">CGPA: 6.7</p>
+                  </div>
+                </div>
+
+                <div class="timeline-item scroll-reveal">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content glass-card spotlight-card">
+                    <span class="timeline-badge">2019 – 2021</span>
+                    <h4>Higher Secondary</h4>
+                    <p class="timeline-institution">
+                      Nalanda College, Kerala State Board
+                    </p>
+                    <p class="timeline-detail">Score: 90%</p>
+                  </div>
+                </div>
+
+                <div class="timeline-item scroll-reveal">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content glass-card spotlight-card">
+                    <span class="timeline-badge">2018 – 2019</span>
+                    <h4>Secondary Education</h4>
+                    <p class="timeline-institution">
+                      Sree Narayana English Medium School, CBSE
+                    </p>
+                    <p class="timeline-detail">Score: 85%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Experience Column -->
+            <div class="journey-col">
+              <h3 class="col-heading scroll-reveal">
+                <i class="fas fa-briefcase"></i> Experience
+              </h3>
+
+              <article class="experience-card glass-card spotlight-card scroll-reveal">
+                <div class="exp-top">
+                  <span class="exp-status">Current Role</span>
+                  <span class="exp-duration">2025 – Present</span>
+                </div>
+
+                <h4>Full Stack Developer Trainee</h4>
+                <p class="exp-company">
+                  <i class="fas fa-building"></i> Camerin Innovative Solutions
+                </p>
+
+                <p class="exp-description">
+                  Currently undergoing intensive training in Full Stack Development,
+                  focusing on building responsive, scalable, and modern web
+                  applications from database schema design to interactive frontend UI.
+                </p>
+
+                <div class="exp-learning">
+                  <h5>Core Training Stack</h5>
+                  <ul>
+                    <li>React</li>
+                    <li>Python</li>
+                    <li>FastAPI</li>
+                    <li>MongoDB</li>
+                    <li>REST API Development</li>
+                    <li>Responsive Web Design</li>
+                    <li>Git &amp; GitHub</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           CURRENTLY LEARNING SECTION
+           ============================================ -->
+      <section id="learning" class="currently-learning">
+        <div class="container">
+          <div class="section-header scroll-reveal">
+            <span class="section-kicker">05 // CONTINUOUS GROWTH</span>
+            <h2 class="section-title">Currently <span class="text-gradient">Learning</span></h2>
+            <p class="section-subtitle">
+              Sharpening engineering fundamentals and modern full stack patterns every day.
+            </p>
+          </div>
+
+          <div class="learning-grid">
+            <div class="learning-card glass-card spotlight-card scroll-reveal">
+              <div class="learning-icon"><i class="fas fa-cube"></i></div>
+              <h3>React Ecosystem</h3>
+              <p>
+                Exploring advanced React patterns, hooks, and state management
+                solutions.
+              </p>
+            </div>
+
+            <div class="learning-card glass-card spotlight-card scroll-reveal">
+              <div class="learning-icon"><i class="fas fa-rocket"></i></div>
+              <h3>FastAPI</h3>
+              <p>
+                Building high-performance web APIs with modern asynchronous Python frameworks.
+              </p>
+            </div>
+
+            <div class="learning-card glass-card spotlight-card scroll-reveal">
+              <div class="learning-icon"><i class="fas fa-keyboard"></i></div>
+              <h3>Advanced JavaScript</h3>
+              <p>Mastering ES6+, async programming, and clean architectural patterns.</p>
+            </div>
+
+            <div class="learning-card glass-card spotlight-card scroll-reveal">
+              <div class="learning-icon"><i class="fas fa-database"></i></div>
+              <h3>MongoDB Design</h3>
+              <p>
+                Learning schema design, indexing, and query optimization strategies.
+              </p>
+            </div>
+
+            <div class="learning-card glass-card spotlight-card scroll-reveal">
+              <div class="learning-icon"><i class="fas fa-link"></i></div>
+              <h3>REST API Development</h3>
+              <p>
+                Creating robust, scalable APIs with industry best practices and security.
+              </p>
+            </div>
+
+            <div class="learning-card glass-card spotlight-card scroll-reveal">
+              <div class="learning-icon"><i class="fas fa-code-branch"></i></div>
+              <h3>Git Workflows</h3>
+              <p>
+                Mastering version control, branching strategies, and team collaboration.
+              </p>
+            </div>
+
+            <div class="learning-card glass-card spotlight-card scroll-reveal">
+              <div class="learning-icon"><i class="fas fa-chart-line"></i></div>
+              <h3>Data Structures &amp; Algorithms</h3>
+              <p>
+                Building strong problem-solving skills for technical interviews and
+                scalable systems.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           CONTACT SECTION
+           ============================================ -->
+      <section id="contact" class="contact">
+        <div class="container">
+          <div class="section-header scroll-reveal">
+            <span class="section-kicker">06 // LET'S CONNECT</span>
+            <h2 class="section-title">Get In <span class="text-gradient">Touch</span></h2>
+            <p class="section-subtitle">
+              Have a project idea, internship, or developer role? Let's build something remarkable.
+            </p>
+          </div>
+
+          <div class="contact-content">
+            <!-- Direct Contact Cards -->
+            <div class="contact-info">
+              <div class="contact-item glass-card spotlight-card scroll-reveal">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div class="contact-detail">
+                  <h4>Email</h4>
+                  <a href="mailto:vijaymunderi010@gmail.com">vijaymunderi010@gmail.com</a>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="vijaymunderi010@gmail.com"
+                  title="Copy email"
+                  aria-label="Copy email address"
+                >
+                  <i class="far fa-copy"></i>
+                </button>
+              </div>
+
+              <div class="contact-item glass-card spotlight-card scroll-reveal">
+                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                <div class="contact-detail">
+                  <h4>Phone</h4>
+                  <a href="tel:+919567561867">+91 9567561867</a>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="+919567561867"
+                  title="Copy phone number"
+                  aria-label="Copy phone number"
+                >
+                  <i class="far fa-copy"></i>
+                </button>
+              </div>
+
+              <div class="contact-item glass-card spotlight-card scroll-reveal">
+                <div class="contact-icon"><i class="fab fa-github"></i></div>
+                <div class="contact-detail">
+                  <h4>GitHub</h4>
+                  <a
+                    href="https://github.com/itsmevj9-glitch"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >github.com/itsmevj9-glitch</a
+                  >
+                </div>
+              </div>
+
+              <div class="contact-item glass-card spotlight-card scroll-reveal">
+                <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+                <div class="contact-detail">
+                  <h4>LinkedIn</h4>
+                  <a
+                    href="https://linkedin.com/in/vijay-singh-b331b13b1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Vijay Singh</a
+                  >
+                </div>
+              </div>
+
+              <!-- Radar Location Card -->
+              <div class="location-radar glass-card spotlight-card scroll-reveal">
+                <div class="radar-pulse">
+                  <span></span>
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <h4>Based in Kannur, Kerala</h4>
+                  <p>India (IST · UTC+5:30) · Available for Remote &amp; On-site</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form class="contact-form glass-card spotlight-card scroll-reveal" id="contactForm" novalidate>
+              <h3>Send a Message</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName">Your Name</label>
+                  <input id="contactName" type="text" placeholder="John Doe" required />
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Your Email</label>
+                  <input id="contactEmail" type="email" placeholder="john@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactSubject">Subject</label>
+                <input id="contactSubject" type="text" placeholder="Project Collaboration / Job Opportunity" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contactBody">Message</label>
+                <textarea
+                  id="contactBody"
+                  placeholder="Tell me about your project or opportunity..."
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-magnetic btn-full">
+                <span>Send Message</span>
+                <i class="fas fa-paper-plane"></i>
+              </button>
+              <p class="form-message" id="formMessage" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================
+         PROJECT ARCHITECTURE MODAL
+         ============================================ -->
+    <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+      <div class="modal-card glass-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close preview">
+          <i class="fas fa-times"></i>
+        </button>
+        <span class="section-kicker">ARCHITECTURE OVERVIEW</span>
+        <h3 id="modalTitle">Vocal Finance AI — System Flow</h3>
+        <p class="modal-desc">
+          Designed with a decoupled React frontend and FastAPI asynchronous backend backed by MongoDB.
+        </p>
+        <div class="arch-flow">
+          <div class="arch-node">
+            <i class="fas fa-microphone"></i>
+            <h4>Voice Input</h4>
+            <p>Natural speech expense logging &amp; query capture</p>
+          </div>
+          <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="arch-node">
+            <i class="fas fa-bolt"></i>
+            <h4>FastAPI Engine</h4>
+            <p>Intent parsing, categorization &amp; analytics REST APIs</p>
+          </div>
+          <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="arch-node">
+            <i class="fas fa-database"></i>
+            <h4>MongoDB + React</h4>
+            <p>Real-time dashboard insights &amp; budget alerts</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a
+            href="https://github.com/itsmevj9-glitch"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            <i class="fab fa-github"></i> Explore on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================
+         TOAST NOTIFICATION
+         ============================================ -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <a href="#home" class="nav-logo">
+            <span class="logo-mark"><span class="logo-text">VS</span></span>
+            <span class="logo-brand">Vijay<span class="accent-dot">.</span>dev</span>
+          </a>
+
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#journey">Journey</a>
+            <a href="#contact">Contact</a>
+          </div>
+
+          <p class="footer-copyright">
+            &copy; <span id="currentYear">2026</span> Vijay Singh. Crafted with clean code.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+  </body>
+</html>

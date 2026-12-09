@@ -1,0 +1,12 @@
+# Certificates Folder
+
+Place your certificate images here when you enable the certificates section.
+
+- cert1.jpg
+- cert2.jpg
+
+The certifications section is hidden by default.
+To enable it:
+1. Uncomment the HTML in index.html (around line 600)
+2. Add your certificate cards
+3. Change display: none to display: block in style.css
